@@ -7,9 +7,14 @@ html {
   scroll-padding-top: 90px;
 }
 
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(240, 180, 41, 0.08), transparent);
+}
+
 ::selection {
   background: #f0b429;
-  color: #111; 
+  color: #111;
 }
 
 

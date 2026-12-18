@@ -11,11 +11,11 @@ export default function CustomCursor() {
     const isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
     if (reduced || isTouch) return;
 
-    let mx = 0,
-      my = 0,
-      rx = 0,
-      ry = 0,
-      raf;
+    let mx = 0;
+    let my = 0;
+    let rx = 0;
+    let ry = 0;
+    let raf;
 
     const onMove = (e) => {
       mx = e.clientX;
@@ -36,25 +36,28 @@ export default function CustomCursor() {
       raf = requestAnimationFrame(loop);
     };
 
-    const onEnter = () => ringRef.current?.classList.add("w-14", "h-14", "border-accent");
-    const onLeave = () => ringRef.current?.classList.remove("w-14", "h-14", "border-accent");
+    const onOver = (e) => {
+      if (e.target instanceof Element && e.target.closest("a, button")) {
+        ringRef.current?.classList.add("w-14", "h-14", "border-accent");
+      }
+    };
+
+    const onOut = (e) => {
+      if (e.target instanceof Element && e.target.closest("a, button")) {
+        ringRef.current?.classList.remove("w-14", "h-14", "border-accent");
+      }
+    };
 
     window.addEventListener("pointermove", onMove);
+    document.addEventListener("mouseover", onOver);
+    document.addEventListener("mouseout", onOut);
     raf = requestAnimationFrame(loop);
-
-    const interactive = document.querySelectorAll("a, button");
-    interactive.forEach((el) => {
-      el.addEventListener("mouseenter", onEnter);
-      el.addEventListener("mouseleave", onLeave);
-    });
 
     return () => {
       window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("mouseover", onOver);
+      document.removeEventListener("mouseout", onOut);
       cancelAnimationFrame(raf);
-      interactive.forEach((el) => {
-        el.removeEventListener("mouseenter", onEnter);
-        el.removeEventListener("mouseleave", onLeave);
-      });
     };
   }, []);
 

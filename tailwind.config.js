@@ -7,12 +7,14 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        bg: "#0c0d10",
-        bg2: "#101216",
-        fg: "#edeef0",
-        muted: "#9aa1ac",
+        bg: "#090a0d",
+        bg2: "#111318",
+        surface: "#151820",
+        fg: "#f1f3f5",
+        muted: "#9ca3af",
         line: "rgba(255,255,255,0.09)",
         accent: "#f0b429",
+        "accent-soft": "#ffd166",
         "accent-dim": "rgba(240,180,41,0.14)",
       },
       fontFamily: {

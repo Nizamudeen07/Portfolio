@@ -13,7 +13,7 @@
   ·
   <a href="https://github.com/Nizamudeen07">GitHub</a>
   ·
-  <a href="https://wa.me/919526642245">WhatsApp</a>
+  <a href="https://wa.me/971509062245">WhatsApp</a>
 </p>
 
 ---
@@ -506,7 +506,7 @@ React.js · Next.js · Node.js
 
 * LinkedIn: https://www.linkedin.com/in/nizamudeen-n-46574b218
 * GitHub: https://github.com/Nizamudeen07
-* WhatsApp: +91 9526642245
+* WhatsApp: +971 50 906 2245
 
 ---
 

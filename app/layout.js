@@ -17,18 +17,18 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata = {
   metadataBase: new URL("https://nizamudeen.dev"),
-  title: "Nizamudeen N | Full Stack Developer — React.js, Next.js, Node.js",
+  title: "Nizamudeen N | Full Stack AI Developer — React.js, Next.js, Node.js",
   description:
-    "Full Stack Developer based in Dubai, UAE, frontend-focused, specializing in React.js, Next.js, Node.js and TypeScript — nearly 3 years building high-performance, production-ready web applications. Open to opportunities.",
+    "Full Stack AI Developer based in Dubai, UAE, specializing in React.js, Next.js, Node.js, TypeScript, and AI-powered web applications — nearly 3 years building high-performance, production-ready products.",
   openGraph: {
-    title: "Nizamudeen N | Full Stack Developer",
+    title: "Nizamudeen N | Full Stack AI Developer",
     description:
-      "Frontend-focused Full Stack Developer — React.js, Next.js, Node.js. Based in Dubai, UAE. Open to opportunities.",
+      "Full Stack AI Developer — React.js, Next.js, Node.js, TypeScript & AI-native workflows. Based in Dubai, UAE.",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Nizamudeen N | Full Stack Developer",
+    title: "Nizamudeen N | Full Stack AI Developer",
   },
   icons: {
     icon: "/favicon.png",
