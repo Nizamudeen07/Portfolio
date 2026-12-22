@@ -1,19 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  Globe,
-  KeyRound,
-  Lock,
-  Mail,
-  ShieldCheck,
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { FEATURED_PROJECT, PROJECTS } from "@/lib/constants";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const FILTERS = [
   { id: "all", label: "All Projects" },
@@ -24,6 +18,13 @@ const FILTERS = [
 export default function Projects() {
   const [filter, setFilter] = useState("all");
   const [copiedField, setCopiedField] = useState(null);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => cancelAnimationFrame(id);
+  }, [filter]);
 
   const handleCopy = async (value, field) => {
     try {
@@ -43,14 +44,14 @@ export default function Projects() {
   });
 
   return (
-    <section id="projects" className="py-24 sm:py-32 border-t border-line/60">
+    <section id="projects" className="py-24 sm:py-32 border-t border-line">
       <div className="max-w-[1120px] mx-auto px-6 sm:px-8">
-        <div className="flex items-end justify-between gap-6 flex-wrap mb-10">
+        <div className="flex items-end justify-between gap-6 flex-wrap mb-12">
           <div>
-            <p className="font-mono text-accent text-xs uppercase tracking-widest mb-2">
-              Selected Work
+            <p className="font-mono text-accent text-[11.5px] uppercase tracking-widest mb-2.5">
+              03 / Selected Work
             </p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
+            <h2 className="font-display text-3xl sm:text-[2.4rem] font-semibold tracking-[-0.025em] text-fg">
               Live Products &amp; Projects
             </h2>
           </div>
@@ -58,7 +59,7 @@ export default function Projects() {
           <div
             role="tablist"
             aria-label="Filter projects"
-            className="inline-flex flex-wrap gap-1.5 bg-surface/80 border border-line p-1.5 rounded-2xl"
+            className="flex flex-wrap gap-6 border-b border-line"
           >
             {FILTERS.map((tab) => {
               const active = filter === tab.id;
@@ -69,13 +70,14 @@ export default function Projects() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
-                  className={`font-mono text-xs px-3.5 py-2 rounded-xl transition-colors ${
-                    active
-                      ? "bg-accent text-[#151208] font-medium"
-                      : "text-muted hover:text-fg"
+                  className={`relative pb-2.5 font-mono text-[12px] transition-colors ${
+                    active ? "text-fg" : "text-muted hover:text-fg"
                   }`}
                 >
                   {tab.label}
+                  {active && (
+                    <span className="absolute left-0 right-0 -bottom-px h-[1.5px] bg-accent" />
+                  )}
                 </button>
               );
             })}
@@ -83,95 +85,88 @@ export default function Projects() {
         </div>
 
         {showFeatured && (
-          <Reveal className="mb-8">
-            <motion.article
-              whileHover={{ y: -3 }}
-              transition={{ type: "spring", stiffness: 220, damping: 20 }}
-              className="rounded-3xl border border-accent/35 bg-gradient-to-br from-surface via-bg2 to-bg overflow-hidden shadow-[0_24px_70px_-28px_rgba(240,180,41,0.22)]"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3 px-6 sm:px-8 py-4 border-b border-line bg-bg/60">
-                <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-1.5" aria-hidden="true">
-                    <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                  </div>
-                  <span className="inline-flex items-center gap-2 font-mono text-xs text-muted bg-surface border border-line px-3 py-1 rounded-full">
-                    <Globe size={12} className="text-accent" />
-                    {FEATURED_PROJECT.domain}
-                  </span>
+          <Reveal className="mb-10">
+            <article className="border border-line bg-bg2 rounded-lg overflow-hidden">
+              <div className="px-6 sm:px-8 py-3.5 border-b border-line flex flex-wrap items-center justify-between gap-3 bg-bg/60">
+                <div className="flex items-center gap-3 font-mono text-[11.5px]">
+                  <span className="text-accent">01 / FEATURED PLATFORM</span>
+                  <span className="text-subtle">·</span>
+                  <span className="text-muted">{FEATURED_PROJECT.category}</span>
                 </div>
-
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-green-400 bg-green-400/10 border border-green-400/25 px-2.5 py-1 rounded-full">
-                    <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulseDot" />
-                    LIVE DEMO
-                  </span>
-                  <span className="font-mono text-[11px] text-accent bg-accent/10 border border-accent/30 px-2.5 py-1 rounded-full">
-                    Featured Build
-                  </span>
-                </div>
+                <a
+                  href={FEATURED_PROJECT.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-muted hover:text-fg transition-colors"
+                >
+                  {FEATURED_PROJECT.domain}
+                  <ArrowUpRight size={13} className="text-accent" />
+                </a>
               </div>
 
-              <div className="p-6 sm:p-9 grid lg:grid-cols-[1.25fr_0.95fr] gap-8 items-start">
-                <div>
-                  <p className="font-mono text-accent text-xs uppercase tracking-wider">
-                    {FEATURED_PROJECT.category}
-                  </p>
-                  <h3 className="text-2xl sm:text-3xl font-semibold text-fg mt-2">
+              <div className="p-6 sm:p-9 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                <div className="lg:col-span-7">
+                  <h3 className="font-display text-2xl sm:text-[1.9rem] font-semibold tracking-tight text-fg">
                     {FEATURED_PROJECT.title}
                   </h3>
-                  <p className="font-mono text-accent/90 text-[12.5px] mt-2.5">
+                  <p className="font-mono text-[12px] text-accent mt-2.5">
                     Challenge: {FEATURED_PROJECT.challenge}
                   </p>
-                  <p className="text-muted text-[15.5px] leading-relaxed mt-3.5 max-w-[58ch]">
+                  <p className="text-muted text-[15.5px] leading-[1.7] mt-4 max-w-[58ch]">
                     {FEATURED_PROJECT.description}
                   </p>
 
-                  <ul className="grid sm:grid-cols-2 gap-2.5 mt-6">
+                  <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 mt-6 pt-5 border-t border-line">
                     {FEATURED_PROJECT.highlights.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2 text-[13.5px] text-fg/85 bg-bg/60 border border-line/80 rounded-xl px-3.5 py-2.5"
+                        className="flex items-start gap-2.5 text-[13.5px] text-fg/85 leading-snug"
                       >
-                        <ShieldCheck size={15} className="text-accent shrink-0 mt-0.5" />
+                        <span className="font-mono text-accent text-xs mt-0.5">+</span>
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="flex flex-wrap gap-2 mt-6">
-                    {FEATURED_PROJECT.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="font-mono text-[12px] border border-line bg-bg/70 text-muted px-3 py-1 rounded-full"
-                      >
-                        {t}
-                      </span>
-                    ))}
+                  <div className="flex flex-wrap items-center justify-between gap-4 mt-7 pt-5 border-t border-line">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[11.5px] text-subtle">
+                      {FEATURED_PROJECT.tech.map((t) => (
+                        <span key={t}>{t}</span>
+                      ))}
+                    </div>
+
+                    <a
+                      href={FEATURED_PROJECT.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[13px] font-medium px-4 py-2 rounded-md bg-fg text-bg hover:bg-accent hover:text-[#111] transition-colors shrink-0"
+                    >
+                      Open Live HRMS Demo
+                      <ArrowUpRight size={14} />
+                    </a>
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-accent/30 bg-bg/90 p-5 sm:p-6 space-y-5">
-                  <div>
-                    <div className="flex items-center gap-2 font-mono text-xs text-accent uppercase tracking-wider">
-                      <KeyRound size={14} />
+                <div className="lg:col-span-5 border border-line bg-bg rounded-md overflow-hidden">
+                  <div className="px-4 py-3 border-b border-line flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
                       {FEATURED_PROJECT.credentials.label}
-                    </div>
-                    <p className="text-xs text-muted mt-1.5 leading-relaxed">
-                      Use these credentials on the live HRMS login screen to test employee check-in,
-                      attendance, and admin dashboard modules.
-                    </p>
+                    </span>
+                    <span className="font-mono text-[10.5px] text-subtle">LIVE ACCESS</span>
                   </div>
 
-                  <div className="space-y-3">
-                    <div className="rounded-xl border border-line bg-surface/75 px-3.5 py-3 flex items-center justify-between gap-3">
+                  <p className="px-4 pt-3.5 pb-3 text-[12.5px] text-muted leading-relaxed border-b border-line">
+                    Use these credentials on the HRMS login screen to test employee check-in,
+                    attendance tracking, and admin controls.
+                  </p>
+
+                  <div className="divide-y divide-line">
+                    <div className="px-4 py-3.5 flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 font-mono text-[11px] text-muted">
-                          <Mail size={11} className="text-accent" />
+                        <div className="font-mono text-[10.5px] uppercase tracking-wider text-subtle">
                           Check-in Email
                         </div>
-                        <div className="font-mono text-sm text-fg truncate mt-0.5">
+                        <div className="font-mono text-[13.5px] text-fg truncate mt-0.5">
                           {FEATURED_PROJECT.credentials.email}
                         </div>
                       </div>
@@ -180,7 +175,7 @@ export default function Projects() {
                         onClick={() =>
                           handleCopy(FEATURED_PROJECT.credentials.email, "hrms-email")
                         }
-                        className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11.5px] px-3 py-1.5 rounded-lg border border-line hover:border-accent/50 bg-bg text-fg transition-colors"
+                        className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1.5 rounded border border-line hover:border-line-strong text-muted hover:text-fg transition-colors"
                       >
                         {copiedField === "hrms-email" ? (
                           <>
@@ -196,13 +191,12 @@ export default function Projects() {
                       </button>
                     </div>
 
-                    <div className="rounded-xl border border-line bg-surface/75 px-3.5 py-3 flex items-center justify-between gap-3">
+                    <div className="px-4 py-3.5 flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 font-mono text-[11px] text-muted">
-                          <Lock size={11} className="text-accent" />
+                        <div className="font-mono text-[10.5px] uppercase tracking-wider text-subtle">
                           Password
                         </div>
-                        <div className="font-mono text-sm text-fg truncate mt-0.5">
+                        <div className="font-mono text-[13.5px] text-fg truncate mt-0.5">
                           {FEATURED_PROJECT.credentials.password}
                         </div>
                       </div>
@@ -211,7 +205,7 @@ export default function Projects() {
                         onClick={() =>
                           handleCopy(FEATURED_PROJECT.credentials.password, "hrms-pass")
                         }
-                        className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11.5px] px-3 py-1.5 rounded-lg border border-line hover:border-accent/50 bg-bg text-fg transition-colors"
+                        className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1.5 rounded border border-line hover:border-line-strong text-muted hover:text-fg transition-colors"
                       >
                         {copiedField === "hrms-pass" ? (
                           <>
@@ -227,90 +221,77 @@ export default function Projects() {
                       </button>
                     </div>
                   </div>
-
-                  <a
-                    href={FEATURED_PROJECT.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 font-mono text-sm font-medium px-5 py-3 rounded-xl bg-accent text-[#151208] hover:bg-accent-soft transition-colors"
-                  >
-                    Open Live HRMS Demo
-                    <ArrowUpRight size={16} />
-                  </a>
                 </div>
               </div>
-            </motion.article>
+            </article>
           </Reveal>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredProjects.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.08} className="h-full">
-              <motion.article
-                whileHover={{ y: -4 }}
-                transition={{ type: "spring", stiffness: 220, damping: 20 }}
-                className="h-full flex flex-col justify-between group border border-line hover:border-accent/45 rounded-2xl overflow-hidden bg-gradient-to-b from-surface/75 to-bg transition-colors"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 px-6 py-3.5 border-b border-line/80 bg-bg/50">
-                    <span className="font-mono text-[11.5px] text-accent">{p.category}</span>
-                    {p.domain ? (
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-muted">
-                        <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
-                        {p.domain}
-                      </span>
-                    ) : (
-                      <span className="font-mono text-[11.5px] text-muted">Architecture</span>
-                    )}
-                  </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-line border border-line">
+          {filteredProjects.map((p, i) => {
+            const displayIndex = String(showFeatured ? i + 2 : i + 1).padStart(2, "0");
+            return (
+              <Reveal key={p.title} delay={i * 0.05} className="bg-bg hover:bg-bg2 transition-colors">
+                <article className="h-full flex flex-col justify-between p-6 sm:p-8 group">
+                  <div>
+                    <div className="flex items-center justify-between gap-3 pb-4 border-b border-line/70">
+                      <div className="flex items-center gap-2.5 font-mono text-[11.5px]">
+                        <span className="text-accent">{displayIndex}</span>
+                        <span className="text-subtle">/</span>
+                        <span className="text-muted">{p.category}</span>
+                      </div>
+                      {p.domain ? (
+                        <span className="font-mono text-[11px] text-subtle">{p.domain}</span>
+                      ) : (
+                        <span className="font-mono text-[11px] text-subtle">Case Study</span>
+                      )}
+                    </div>
 
-                  <div className="p-6 sm:p-7">
-                    <h3 className="text-xl sm:text-2xl font-semibold text-fg group-hover:text-accent transition-colors">
+                    <h3 className="font-display text-xl sm:text-[1.4rem] font-semibold tracking-tight text-fg mt-5 group-hover:text-accent transition-colors">
                       {p.title}
                     </h3>
-                    <p className="font-mono text-accent/90 text-[12px] mt-2">
+                    <p className="font-mono text-[11.5px] text-accent/90 mt-2">
                       Challenge: {p.challenge}
                     </p>
-                    <p className="text-muted text-[14.5px] leading-relaxed mt-3">{p.description}</p>
+                    <p className="text-muted text-[14.5px] leading-[1.7] mt-3.5">
+                      {p.description}
+                    </p>
 
-                    <div className="flex flex-wrap gap-2 mt-5">
+                    <div className="flex flex-wrap gap-x-3.5 gap-y-1.5 mt-5 font-mono text-[11.5px] text-subtle">
                       {p.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="font-mono text-[11.5px] border border-line group-hover:border-accent/30 bg-bg/70 text-muted group-hover:text-fg/90 px-3 py-1 rounded-full transition-colors"
-                        >
-                          {t}
-                        </span>
+                        <span key={t}>{t}</span>
                       ))}
                     </div>
                   </div>
-                </div>
 
-                <div className="px-6 sm:px-7 py-5 border-t border-line/70 flex items-center justify-between gap-4 flex-wrap bg-bg/35">
-                  <div className="flex gap-6 flex-wrap">
-                    {p.stats.map((s) => (
-                      <div key={s.label} className="font-mono text-[13px] text-accent">
-                        {s.value}
-                        <span className="block text-muted text-[11.5px] mt-0.5">{s.label}</span>
-                      </div>
-                    ))}
+                  <div className="mt-7 pt-5 border-t border-line/70 flex items-center justify-between gap-4 flex-wrap">
+                    <div className="flex gap-7 flex-wrap">
+                      {p.stats.map((s) => (
+                        <div key={s.label}>
+                          <div className="font-mono text-[13px] font-medium text-fg">
+                            {s.value}
+                          </div>
+                          <div className="text-subtle text-[11.5px] mt-0.5">{s.label}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {p.url && (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-mono text-[12px] text-fg hover:text-accent transition-colors"
+                      >
+                        Visit Live Site
+                        <ArrowUpRight size={14} />
+                      </a>
+                    )}
                   </div>
-
-                  {p.url && (
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-medium px-4 py-2 rounded-full border border-accent/45 text-accent bg-accent/10 hover:bg-accent hover:text-[#151208] transition-colors"
-                    >
-                      Visit Live Site
-                      <ArrowUpRight size={14} />
-                    </a>
-                  )}
-                </div>
-              </motion.article>
-            </Reveal>
-          ))}
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

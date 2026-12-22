@@ -2,129 +2,120 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import {
-  Github,
-  Linkedin,
-  MessageCircle,
-  Download,
-  ArrowRight,
-  Sparkles,
-  MapPin,
-} from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { PROFILE } from "@/lib/constants";
-import { heroItem } from "@/lib/animations";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero() {
-  const spotRef = useRef(null);
+  const sectionRef = useRef(null);
+  const figureRef = useRef(null);
+  const portraitWrapRef = useRef(null);
 
   useEffect(() => {
-    const onMove = (e) => {
-      spotRef.current?.style.setProperty("--mx", `${e.clientX}px`);
-      spotRef.current?.style.setProperty("--my", `${e.clientY}px`);
-    };
-    window.addEventListener("pointermove", onMove);
-    return () => window.removeEventListener("pointermove", onMove);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from("[data-hero-item]", {
+        opacity: 0,
+        y: 18,
+        duration: 0.75,
+        stagger: 0.075,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+      });
+
+      if (figureRef.current) {
+        gsap.from(figureRef.current, {
+          opacity: 0,
+          y: 22,
+          duration: 0.85,
+          delay: 0.16,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+      }
+
+      if (portraitWrapRef.current && sectionRef.current) {
+        gsap.fromTo(
+          portraitWrapRef.current,
+          { scale: 1.07, yPercent: -3 },
+          {
+            scale: 1,
+            yPercent: 4,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section className="relative min-h-[100svh] flex items-center pt-28 pb-16 overflow-hidden">
-      <div
-        ref={spotRef}
-        className="absolute inset-0 pointer-events-none transition-[background] duration-100"
-        style={{
-          background:
-            "radial-gradient(650px circle at var(--mx, 50%) var(--my, 30%), rgba(240,180,41,0.13), transparent 60%)",
-        }}
-      />
-      <div
-        className="absolute inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-          maskImage: "radial-gradient(circle at 50% 35%, black, transparent 78%)",
-        }}
-      />
-
-      <div className="relative z-10 max-w-[1120px] mx-auto px-6 sm:px-8 w-full">
-        <div className="grid lg:grid-cols-[1.22fr_0.88fr] gap-12 lg:gap-14 items-center">
-          <div>
-            <motion.div
-              initial="hidden"
-              animate="show"
-              variants={heroItem(0.04)}
-              className="flex flex-wrap items-center gap-3 mb-6"
+    <section ref={sectionRef} className="relative pt-28 sm:pt-36 pb-20 sm:pb-28">
+      <div className="max-w-[1120px] mx-auto px-6 sm:px-8">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-8 pt-2">
+            <div
+              data-hero-item
+              className="flex items-center gap-3 font-mono text-[12px] tracking-wider uppercase text-muted mb-7"
             >
-              <span className="inline-flex items-center gap-2 font-mono text-[12px] text-fg bg-surface/90 border border-line px-3.5 py-1.5 rounded-full">
-                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulseDot" />
-                Open to Full Stack &amp; AI Roles
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted border border-line px-3.5 py-1.5 rounded-full">
-                <MapPin size={12} className="text-accent" />
-                Dubai, UAE
-              </span>
-            </motion.div>
+              <span className="w-6 h-px bg-accent" aria-hidden="true" />
+              <span>Dubai, UAE</span>
+              <span className="text-subtle">/</span>
+              <span className="text-fg/90">Open to Full Stack &amp; Frontend Roles</span>
+            </div>
 
-            <motion.p
-              initial="hidden"
-              animate="show"
-              variants={heroItem(0.1)}
-              className="inline-flex items-center gap-2 font-mono text-accent text-[13px] tracking-wider uppercase"
+            <p
+              data-hero-item
+              className="font-mono text-[13px] text-accent tracking-wide uppercase mb-3"
             >
-              <Sparkles size={14} />
               {PROFILE.role}
-            </motion.p>
+            </p>
 
-            <motion.h1
-              initial="hidden"
-              animate="show"
-              variants={heroItem(0.18)}
-              className="text-[2.6rem] sm:text-[3.7rem] lg:text-[4.6rem] font-bold leading-[1.03] tracking-tight mt-3"
+            <h1
+              data-hero-item
+              className="font-display text-[2.75rem] sm:text-[4rem] lg:text-[4.75rem] font-semibold leading-[1.02] tracking-[-0.035em] text-fg"
             >
               {PROFILE.name}
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial="hidden"
-              animate="show"
-              variants={heroItem(0.26)}
-              className="text-xl sm:text-2xl text-fg/90 font-medium leading-snug max-w-[26ch] mt-4"
+            <p
+              data-hero-item
+              className="font-display text-xl sm:text-[1.65rem] text-fg/90 font-medium leading-[1.28] tracking-[-0.015em] max-w-[30ch] mt-5"
             >
               {PROFILE.tagline}
-            </motion.p>
+            </p>
 
-            <motion.p
-              initial="hidden"
-              animate="show"
-              variants={heroItem(0.34)}
-              className="font-mono text-accent/90 text-[13.5px] sm:text-[14.5px] mt-4"
-            >
-              {PROFILE.roleSub}
-            </motion.p>
-
-            <motion.p
-              initial="hidden"
-              animate="show"
-              variants={heroItem(0.42)}
-              className="text-muted text-[16px] sm:text-[17px] leading-relaxed max-w-[54ch] mt-4"
+            <p
+              data-hero-item
+              className="text-muted text-[15.5px] sm:text-[16.5px] leading-[1.7] max-w-[54ch] mt-5"
             >
               Nearly 3 years shipping production SaaS dashboards, enterprise HRMS platforms, and
               SEO-first web applications — combining clean React &amp; Next.js architecture with
               Node.js APIs and modern AI engineering workflows.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial="hidden"
-              animate="show"
-              variants={heroItem(0.5)}
-              className="flex flex-wrap gap-3.5 mt-8"
-            >
+            <p data-hero-item className="font-mono text-[12.5px] text-subtle mt-5">
+              {PROFILE.roleSub}
+            </p>
+
+            <div data-hero-item className="flex flex-wrap items-center gap-3.5 mt-9">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 font-mono text-sm font-medium px-6 py-3 rounded-full bg-accent text-[#151208] hover:bg-accent-soft hover:-translate-y-0.5 transition-all shadow-[0_8px_30px_-8px_rgba(240,180,41,0.55)]"
+                className="inline-flex items-center gap-2 text-[13.5px] font-medium px-5 py-2.5 rounded-md bg-fg text-bg hover:bg-accent hover:text-[#111] transition-colors"
               >
-                Explore Projects
+                View Selected Work
                 <ArrowRight size={15} />
               </a>
               <a
@@ -132,106 +123,73 @@ export default function Hero() {
                 download
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-sm px-6 py-3 rounded-full border border-accent/60 text-accent bg-accent/5 hover:bg-accent/15 inline-flex items-center gap-2 hover:-translate-y-0.5 transition-all"
+                className="inline-flex items-center gap-2 text-[13.5px] font-medium px-5 py-2.5 rounded-md border border-line-strong text-fg hover:border-fg/40 hover:bg-white/[0.03] transition-colors"
               >
-                <Download size={14} /> Download Resume
+                <Download size={14} className="text-muted" />
+                Download Resume
               </a>
               <a
                 href="#contact"
-                className="font-mono text-sm px-6 py-3 rounded-full border border-line bg-surface/60 hover:border-fg/30 hover:-translate-y-0.5 transition-all"
+                className="inline-flex items-center gap-1.5 text-[13.5px] font-medium px-3 py-2.5 text-muted hover:text-fg transition-colors"
               >
                 Let&apos;s Connect
               </a>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial="hidden"
-              animate="show"
-              variants={heroItem(0.58)}
-              className="flex flex-wrap items-center gap-3 mt-8 pt-6 border-t border-line/80"
+            <div
+              data-hero-item
+              className="flex flex-wrap items-center gap-6 mt-12 pt-6 border-t border-line"
             >
-              <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted mr-1">
-                Connect:
-              </span>
               <a
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-[12.5px] text-muted hover:text-fg border border-line hover:border-accent/40 bg-surface/50 px-3.5 py-1.5 rounded-full inline-flex items-center gap-2 transition-colors"
+                className="inline-flex items-center gap-1 font-mono text-[12.5px] text-muted hover:text-fg transition-colors"
               >
-                <Github size={14} /> GitHub
+                GitHub <ArrowUpRight size={13} className="text-subtle" />
               </a>
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-[12.5px] text-muted hover:text-fg border border-line hover:border-accent/40 bg-surface/50 px-3.5 py-1.5 rounded-full inline-flex items-center gap-2 transition-colors"
+                className="inline-flex items-center gap-1 font-mono text-[12.5px] text-muted hover:text-fg transition-colors"
               >
-                <Linkedin size={14} /> LinkedIn
+                LinkedIn <ArrowUpRight size={13} className="text-subtle" />
               </a>
               <a
                 href={PROFILE.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-[12.5px] text-muted hover:text-fg border border-line hover:border-accent/40 bg-surface/50 px-3.5 py-1.5 rounded-full inline-flex items-center gap-2 transition-colors"
+                className="inline-flex items-center gap-1 font-mono text-[12.5px] text-muted hover:text-fg transition-colors"
               >
-                <MessageCircle size={14} /> WhatsApp
+                WhatsApp <ArrowUpRight size={13} className="text-subtle" />
               </a>
-            </motion.div>
+            </div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 18 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: [0.2, 0.7, 0.2, 1], delay: 0.22 }}
-            className="relative mx-auto w-full max-w-[400px] lg:max-w-none"
+          <div
+            ref={figureRef}
+            className="lg:col-span-4 mx-auto lg:mx-0 lg:justify-self-end w-full max-w-[250px] sm:max-w-[270px]"
           >
-            <div className="relative rounded-3xl border border-line bg-gradient-to-b from-surface via-bg2 to-bg overflow-hidden p-5 sm:p-6 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.85)]">
-              <div
-                className="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-accent/20 blur-3xl pointer-events-none"
-                aria-hidden="true"
-              />
-
-              <div className="relative flex items-center justify-between gap-2 mb-3 z-10">
-                <span className="font-mono text-[11px] text-fg bg-bg/80 backdrop-blur-md border border-line px-3 py-1 rounded-full">
-                  ~3 Yrs · Dubai, UAE
-                </span>
-                <span className="font-mono text-[11px] text-accent bg-accent/10 backdrop-blur-md border border-accent/30 px-3 py-1 rounded-full">
-                  AI-Native Stack
-                </span>
-              </div>
-
-              <div className="relative aspect-[3/4] max-h-[410px] w-full overflow-hidden rounded-2xl border border-line/70">
-                <Image
-                  src="/images/profile.jpg"
-                  alt="Nizamudeen N — Full Stack AI Developer"
-                  fill
-                  sizes="(max-width: 1024px) 380px, 440px"
-                  className="object-cover object-top"
-                  priority
-                />
-                <div
-                  className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg2/90 via-bg2/25 to-transparent pointer-events-none"
-                  aria-hidden="true"
-                />
-              </div>
-
-              <div className="relative z-10 mt-3 rounded-2xl bg-bg/85 backdrop-blur-md border border-line px-4 py-3 flex items-center justify-between gap-3">
-                <div>
-                  <div className="text-sm font-semibold text-fg">{PROFILE.name}</div>
-                  <div className="font-mono text-[11.5px] text-muted">
-                    React · Next.js · Node.js · AI
-                  </div>
+            <figure className="p-2.5 border border-line bg-bg2 rounded-xl overflow-hidden">
+              <div className="relative aspect-[5/6] w-full overflow-hidden rounded-lg border border-line/70">
+                <div ref={portraitWrapRef} className="relative w-full h-full will-change-transform">
+                  <Image
+                    src="/images/profile.jpg"
+                    alt="Nizamudeen N — Full Stack Developer"
+                    fill
+                    sizes="(max-width: 1024px) 250px, 270px"
+                    className="object-cover object-top saturate-[0.92] contrast-[1.03] hover:saturate-100 transition-all duration-500"
+                    priority
+                  />
                 </div>
-                <a
-                  href="#projects"
-                  className="font-mono text-[11.5px] text-accent hover:text-accent-soft border border-accent/35 bg-accent/10 px-3 py-1.5 rounded-full shrink-0 transition-colors"
-                >
-                  3 Live Apps
-                </a>
               </div>
-            </div>
-          </motion.div>
+              <figcaption className="px-1.5 pt-3 pb-1 flex items-center justify-between gap-2 font-mono text-[10.5px] text-muted">
+                <span>NIZAMUDEEN N</span>
+                <span className="text-accent">DUBAI, UAE</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>

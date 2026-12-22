@@ -7,29 +7,32 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        bg: "#090a0d",
-        bg2: "#111318",
-        surface: "#151820",
-        fg: "#f1f3f5",
+        bg: "#08090b",
+        bg2: "#0e1014",
+        surface: "#14171d",
+        fg: "#f3f4f6",
         muted: "#9ca3af",
-        line: "rgba(255,255,255,0.09)",
+        subtle: "#6b7280",
+        line: "rgba(255,255,255,0.08)",
+        "line-strong": "rgba(255,255,255,0.16)",
         accent: "#f0b429",
         "accent-soft": "#ffd166",
-        "accent-dim": "rgba(240,180,41,0.14)",
+        "accent-dim": "rgba(240,180,41,0.12)",
       },
       fontFamily: {
-        display: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],
+        display: ["var(--font-space-grotesk)", "var(--font-inter)", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
       },
       keyframes: {
         pulseDot: {
           "0%": { boxShadow: "0 0 0 0 rgba(74,222,128,.45)" },
-          "70%": { boxShadow: "0 0 0 8px rgba(74,222,128,0)" },
+          "70%": { boxShadow: "0 0 0 6px rgba(74,222,128,0)" },
           "100%": { boxShadow: "0 0 0 0 rgba(74,222,128,0)" },
         },
       },
       animation: {
-        pulseDot: "pulseDot 2s infinite",
+        pulseDot: "pulseDot 2.4s infinite",
       },
     },
   },

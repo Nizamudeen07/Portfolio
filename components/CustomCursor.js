@@ -27,8 +27,8 @@ export default function CustomCursor() {
     };
 
     const loop = () => {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
+      rx += (mx - rx) * 0.22;
+      ry += (my - ry) * 0.22;
       if (ringRef.current) {
         ringRef.current.style.left = `${rx}px`;
         ringRef.current.style.top = `${ry}px`;
@@ -38,13 +38,13 @@ export default function CustomCursor() {
 
     const onOver = (e) => {
       if (e.target instanceof Element && e.target.closest("a, button")) {
-        ringRef.current?.classList.add("w-14", "h-14", "border-accent");
+        ringRef.current?.classList.add("w-10", "h-10", "border-accent/80");
       }
     };
 
     const onOut = (e) => {
       if (e.target instanceof Element && e.target.closest("a, button")) {
-        ringRef.current?.classList.remove("w-14", "h-14", "border-accent");
+        ringRef.current?.classList.remove("w-10", "h-10", "border-accent/80");
       }
     };
 
@@ -65,11 +65,11 @@ export default function CustomCursor() {
     <>
       <div
         ref={dotRef}
-        className="cursor-dot fixed top-0 left-0 z-[999] w-1.5 h-1.5 rounded-full bg-accent pointer-events-none -translate-x-1/2 -translate-y-1/2"
+        className="cursor-dot fixed top-0 left-0 z-[999] w-1 h-1 rounded-full bg-accent pointer-events-none -translate-x-1/2 -translate-y-1/2"
       />
       <div
         ref={ringRef}
-        className="cursor-ring fixed top-0 left-0 z-[999] w-9 h-9 rounded-full border border-accent/50 pointer-events-none -translate-x-1/2 -translate-y-1/2 transition-[width,height,border-color] duration-200"
+        className="cursor-ring fixed top-0 left-0 z-[999] w-6 h-6 rounded-full border border-white/20 pointer-events-none -translate-x-1/2 -translate-y-1/2 transition-[width,height,border-color] duration-200"
       />
     </>
   );
